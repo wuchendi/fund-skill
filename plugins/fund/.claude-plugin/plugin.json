@@ -1,0 +1,15 @@
+{
+  "name": "fund",
+  "description": "Health check and side-by-side comparison for Chinese off-exchange mutual funds.",
+  "version": "1.0.0",
+  "author": {
+    "name": "wuchendi"
+  },
+  "keywords": [
+    "fund",
+    "mutual-fund",
+    "qdii",
+    "akshare"
+  ],
+  "license": "AGPL-3.0-only"
+}

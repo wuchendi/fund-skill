@@ -1,0 +1,18 @@
+{
+  "name": "fund-skill",
+  "owner": {
+    "name": "wuchendi"
+  },
+  "metadata": {
+    "description": "Health check and side-by-side comparison for Chinese off-exchange mutual funds.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "fund",
+      "source": "./plugins/fund",
+      "description": "Health check and side-by-side comparison for Chinese off-exchange mutual funds.",
+      "version": "1.0.0"
+    }
+  ]
+}
