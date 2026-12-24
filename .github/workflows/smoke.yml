@@ -14,7 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-      - name: Fetch one fund and require NAV rows
+      - name: Fetch one fund and require every part
         run: |
           uv run --locked plugins/fund/skills/fund/scripts/fetch.py 110020 --cache "$RUNNER_TEMP/cache" | tee out.txt
-          grep -Eq "NAV rows [1-9][0-9]* " out.txt
+          grep -Eq "NAV rows [1-9][0-9]* errors none" out.txt
+      - name: Check the peer fund codes
+        run: uv run --with 'akshare>=1.20,<2' python tests/check_peers.py

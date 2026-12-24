@@ -111,6 +111,15 @@ class T(unittest.TestCase):
         with mock.patch.dict("os.environ", {"XDG_CACHE_HOME": "/c"}, clear=True):
             self.assertEqual(fetch.default_cache_dir(), Path("/c/fund-skill"))
 
+    def test_redemption_table_with_an_amount_column_keeps_the_rate(self):
+        rows = [{"适用金额": "---", "适用期限": "小于7天", "赎回费率": "1.50%"},
+                {"适用金额": "小于100万", "适用期限": "大于等于7天", "赎回费率": "0.50%"},
+                {"适用期限": "大于等于2年", "赎回费率": "0.00%"},
+                {"适用金额": None, "适用期限": None, "赎回费率": "0.10%"}]   # no label: nothing to print it under
+        self.assertEqual(fetch.redemption_pairs(rows), [
+            {"label": "小于7天", "value": "1.50%"}, {"label": "小于100万 大于等于7天", "value": "0.50%"},
+            {"label": "大于等于2年", "value": "0.00%"}])
+
     def test_latest_quarter(self):
         q = [{"季度": "2026年1季度股票投资明细"}, {"季度": "2026年3季度股票投资明细"}]
         self.assertEqual(fetch.latest_quarter(q), q[1:])

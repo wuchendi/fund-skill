@@ -60,7 +60,7 @@ The tests use a fake `akshare` module and never touch the network; `tests/test_f
 
 - `SKILL.md` holds routing and the rules that apply to every reply. Steps that belong to one command go in that command's file under `references/`.
 - Refer to scripts as `uv run <skill dir>/scripts/...`. Never write a path relative to the repository root in a prompt file.
-- Fund codes in `references/peers.md` are checked against the live fund list before they are added. Never add a code from memory.
+- Fund codes in `references/peers.md` are checked against the live fund list before they are added: run `tests/check_peers.py` (it needs the network, so it is not a unit test). Never add a code from memory.
 - When a rule in `SKILL.md` changes, add or update the eval case that pins it, and keep the case table in `plugins/fund/evals/README.md` current.
 
 ### Versioning
@@ -69,7 +69,7 @@ The version appears three times and the three must match (`tests/test_repo.py` c
 
 ## CI
 
-`.github/workflows/ci.yml` runs the unit tests on every push to `main` and on pull requests. `.github/workflows/smoke.yml` fetches one real fund with the locked dependencies, because the unit tests use a fake data source. It runs only when started by hand (`gh workflow run smoke.yml`). Actions are pinned to commit hashes. The eval suite is not part of CI: it calls a model and costs money.
+`.github/workflows/ci.yml` runs the unit tests on every push to `main` and on pull requests. `.github/workflows/smoke.yml` fetches one real fund with the locked dependencies and requires every part to arrive, then checks the peer fund codes, because the unit tests use a fake data source. It runs only when started by hand (`gh workflow run smoke.yml`). Actions are pinned to commit hashes. The eval suite is not part of CI: it calls a model and costs money.
 
 ## Boundaries
 

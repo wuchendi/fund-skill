@@ -41,11 +41,22 @@ def nav_rows(unit, cum):
 
 
 def label_value_pairs(rows):
-    """Upstream fee tables are rows of alternating label and value cells."""
+    """The running-fee table is rows of alternating label and value cells."""
     out = []
     for r in rows:
         cells = [str(v) for v in r.values() if v is not None]
         out += [{"label": a, "value": b} for a, b in zip(cells[::2], cells[1::2])]
+    return out
+
+
+def redemption_pairs(rows):
+    """The redemption table has one tier per row: the rate is the last cell, the cells before it
+    (holding period, sometimes an amount band) are the label. "---" is upstream's empty cell."""
+    out = []
+    for r in rows:
+        cells = [str(v) for v in r.values() if v not in (None, "---")]
+        if len(cells) >= 2:
+            out.append({"label": " ".join(cells[:-1]), "value": cells[-1]})
     return out
 
 
@@ -112,7 +123,7 @@ def fetch(code, shared=None):
         out["nav"] = nav_rows(unit, [] if cum is FAILED else cum)
     keep("info", part("info", lambda: info(ak, code)))
     keep("running_fees", part("running_fees", lambda: label_value_pairs(records(ak.fund_fee_em(symbol=code, indicator="运作费用")))))
-    keep("redemption_fees", part("redemption_fees", lambda: label_value_pairs(records(ak.fund_fee_em(symbol=code, indicator="赎回费率")))))
+    keep("redemption_fees", part("redemption_fees", lambda: redemption_pairs(records(ak.fund_fee_em(symbol=code, indicator="赎回费率")))))
     keep("trading", part("trading", lambda: trading(ak, code, shared)))
     keep("holdings", part("holdings", lambda: holdings(ak, code, dt.date.today().year)))
     return out
